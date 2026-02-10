@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Chat & Shopping Cart System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="app-title">
+            <h1>
+                <i class="fas fa-shopping-cart"></i>
+                Food Chat & Shopping Cart
+                <i class="fas fa-comments"></i>
+            </h1>
+            <p class="subtitle">A complete food ordering system with real-time chat and shopping cart functionality</p>
+        </header>
+
+        <div class="role-selection">
+            <div class="role-card buyer-card">
+                <div class="role-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h2>Buyer / Customer</h2>
+                <p>Browse food items, add to cart, chat with seller, and place orders. Experience seamless food ordering with our interactive shopping cart system.</p>
+                <a href="buyer.html" class="role-btn">
+                    <i class="fas fa-shopping-bag"></i>
+                    Enter as Buyer
+                </a>
+            </div>
+
+            <div class="role-card seller-card">
+                <div class="role-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <h2>Seller / Restaurant</h2>
+                <p>Manage customer chats, send food recommendations, receive orders, and handle customer inquiries in real-time.</p>
+                <a href="seller.html" class="role-btn">
+                    <i class="fas fa-chart-line"></i>
+                    Enter as Seller
+                </a>
+            </div>
+        </div>
+
+        <section class="features">
+            <h3><i class="fas fa-star"></i> Key Features</h3>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <i class="fas fa-cart-plus"></i>
+                    <span>Interactive Shopping Cart</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-comments"></i>
+                    <span>Real-time Chat System</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-bolt"></i>
+                    <span>Quick Food Recommendations</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-fire"></i>
+                    <span>Special Offers & Deals</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-database"></i>
+                    <span>Firebase Database Integration</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Simple animation for feature items
+        document.addEventListener('DOMContentLoaded', function() {
+            const featureItems = document.querySelectorAll('.feature-item');
+            featureItems.forEach((item, index) => {
+                setTimeout(() => {
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>

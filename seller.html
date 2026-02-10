@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller - Food Chat</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+</head>
+<body>
+    <div class="seller-app">
+        <!-- Header -->
+        <header class="seller-header">
+            <div class="header-left">
+                <a href="index.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <div class="store-info">
+                    <div class="store-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div>
+                        <h2>My Food Store</h2>
+                        <p class="store-subtitle">
+                            <span class="badge active">OPEN</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <button class="header-action" title="Orders">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span class="badge order-count">0</span>
+                </button>
+                <button class="header-action" title="Notifications">
+                    <i class="fas fa-bell"></i>
+                </button>
+                <button class="header-action" title="Settings">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <div class="seller-main">
+            <!-- Chat Section -->
+            <section class="chat-section">
+                <div class="chat-header">
+                    <div class="customer-info">
+                        <div class="customer-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div>
+                            <h3>Customer</h3>
+                            <p class="customer-status">
+                                <span class="status-dot online"></span>
+                                <span id="customerStatus">Online</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="messages-container" id="sellerMessages">
+                    <!-- Messages will appear here -->
+                    <div class="welcome-message">
+                        <div class="welcome-bubble">
+                            <i class="fas fa-comments welcome-icon"></i>
+                            <h3>Chat with Customers</h3>
+                            <p>Use quick replies below to send food recommendations instantly!</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Seller Input -->
+                <div class="seller-input">
+                    <div class="input-container">
+                        <input type="text" 
+                               id="sellerInput" 
+                               placeholder="Type reply to customer..." 
+                               autocomplete="off">
+                        <button class="send-btn" id="sellerSendBtn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Quick Actions Sidebar -->
+            <aside class="seller-sidebar">
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-bolt"></i> Quick Replies</h3>
+                    <div class="quick-reply-grid">
+                        <button class="quick-reply-btn" data-type="greeting">
+                            <i class="fas fa-hand-wave"></i>
+                            <span>Welcome greeting</span>
+                        </button>
+                        <button class="quick-reply-btn" data-type="menu">
+                            <i class="fas fa-book"></i>
+                            <span>Send full menu</span>
+                        </button>
+                        <button class="quick-reply-btn" data-type="busy">
+                            <i class="fas fa-clock"></i>
+                            <span>Busy hours notice</span>
+                        </button>
+                        <button class="quick-reply-btn" data-type="thanks">
+                            <i class="fas fa-heart"></i>
+                            <span>Thank you message</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-utensils"></i> Food Recommendations</h3>
+                    <div class="food-buttons">
+                        <button class="food-btn highlight" data-food="nasi padang">
+                            <div class="food-icon">🍚</div>
+                            <div class="food-info">
+                                <strong>Nasi Padang</strong>
+                                <small>Padang A, Padang X, Warteg</small>
+                            </div>
+                        </button>
+                        
+                        <button class="food-btn" data-food="something sweet">
+                            <div class="food-icon">🍰</div>
+                            <div class="food-info">
+                                <strong>Something Sweet</strong>
+                                <small>Cakes, puddings, desserts</small>
+                            </div>
+                        </button>
+                        
+                        <button class="food-btn" data-food="simple and cheap">
+                            <div class="food-icon">💰</div>
+                            <div class="food-info">
+                                <strong>Simple & Cheap</strong>
+                                <small>Budget-friendly meals</small>
+                            </div>
+                        </button>
+                        
+                        <button class="food-btn" data-food="last longer">
+                            <div class="food-icon">⏳</div>
+                            <div class="food-info">
+                                <strong>Lasts Longer</strong>
+                                <small>Good for travel</small>
+                            </div>
+                        </button>
+                        
+                        <button class="food-btn" data-food="a lot">
+                            <div class="food-icon">🍽️</div>
+                            <div class="food-info">
+                                <strong>A Lot</strong>
+                                <small>Big portions</small>
+                            </div>
+                        </button>
+                        
+                        <button class="food-btn best-offer" data-food="best offer">
+                            <div class="food-icon">🔥</div>
+                            <div class="food-info">
+                                <strong>BEST OFFER NOW</strong>
+                                <small>Limited time deal!</small>
+                            </div>
+                            <div class="offer-badge">HOT</div>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-list-alt"></i> Popular Items (Click to Send)</h3>
+                    <div class="menu-items">
+                        <button class="menu-item clickable" data-item="Nasi Rendang" data-price="17000">
+                            <span class="item-name">Nasi Rendang</span>
+                            <span class="item-price">Rp 17,000</span>
+                        </button>
+                        <button class="menu-item clickable" data-item="Nasi Ayam Bakar" data-price="16000">
+                            <span class="item-name">Nasi Ayam Bakar</span>
+                            <span class="item-price">Rp 16,000</span>
+                        </button>
+                        <button class="menu-item clickable" data-item="Nasi Ayam Goreng" data-price="15000">
+                            <span class="item-name">Nasi Ayam Goreng</span>
+                            <span class="item-price">Rp 15,000</span>
+                        </button>
+                        <button class="menu-item clickable" data-item="Nasi Padang Special" data-price="20000">
+                            <span class="item-name">Nasi Padang Special</span>
+                            <span class="item-price">Rp 20,000</span>
+                        </button>
+                        <button class="menu-item clickable" data-item="Nasi + Telur" data-price="18000">
+                            <span class="item-name">Nasi + Telur</span>
+                            <span class="item-price">Rp 18,000</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Admin Controls -->
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-cog"></i> Admin Controls</h3>
+                    <div class="admin-controls">
+                        <button class="admin-btn danger" id="resetChatBtn">
+                            <i class="fas fa-trash"></i>
+                            <span>Reset All Chat</span>
+                        </button>
+                        <button class="admin-btn" id="clearMessagesBtn">
+                            <i class="fas fa-broom"></i>
+                            <span>Clear Messages</span>
+                        </button>
+                        <button class="admin-btn" id="testMessageBtn">
+                            <i class="fas fa-comment"></i>
+                            <span>Send Test Message</span>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+    
+    <!-- Custom JavaScript for seller modifications -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Wait for foodChatApp to initialize
+        setTimeout(() => {
+            if (window.foodChatApp) {
+                // Override the clickable food item behavior
+                overrideFoodItemClick();
+            }
+        }, 1000);
+    });
+    
+    function overrideFoodItemClick() {
+        // Remove existing event listeners and add new ones
+        document.querySelectorAll('.menu-item.clickable').forEach(item => {
+            // Clone the element to remove existing listeners
+            const newItem = item.cloneNode(true);
+            item.parentNode.replaceChild(newItem, item);
+        });
+        
+        // Add new event listeners with updated behavior
+        document.querySelectorAll('.menu-item.clickable').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.stopPropagation();
+                
+                const itemName = this.dataset.item;
+                const itemPrice = this.dataset.price;
+                const priceFormatted = parseInt(itemPrice).toLocaleString('id-ID');
+                
+                // Updated message text
+                const message = `🍽️ **${itemName}** - Rp ${priceFormatted}\n\nThis is one of our popular items. Would you like to add it to your cart?`;
+                
+                // Send the message to buyer via Firebase (NOT just local display)
+                if (window.foodChatApp && window.foodChatApp.sendMessage) {
+                    window.foodChatApp.sendMessage(message, 'seller');
+                    
+                    // Also send a special food item message that will appear as clickable for buyer
+                    setTimeout(() => {
+                        sendFoodItemToBuyer(itemName, itemPrice, '🍽️');
+                    }, 500);
+                }
+                
+                // Visual feedback
+                this.style.background = 'var(--primary-light)';
+                this.style.transform = 'translateX(5px)';
+                setTimeout(() => {
+                    this.style.background = '';
+                    this.style.transform = '';
+                }, 500);
+            });
+        });
+    }
+    
+    function sendFoodItemToBuyer(itemName, itemPrice, itemIcon) {
+        // This function sends a special message to Firebase that will be displayed
+        // as a clickable food item in the buyer's interface
+        
+        // Create a special message format that the buyer's app will recognize
+        const foodItemData = {
+            type: 'food_item',
+            name: itemName,
+            price: itemPrice,
+            icon: itemIcon,
+            message: `🍽️ **${itemName}** - Rp ${parseInt(itemPrice).toLocaleString('id-ID')}`,
+            hint: 'Recommended by seller',
+            timestamp: Date.now(),
+            sender: 'seller'
+        };
+        
+        // Send as a special message that buyer's displayMessage will handle
+        if (window.foodChatApp && window.foodChatApp.messagesRef) {
+            window.foodChatApp.messagesRef.push(foodItemData)
+                .then(() => console.log("✅ Food item sent to buyer"))
+                .catch(error => console.error("❌ Error sending food item:", error));
+        }
+    }
+    
+    // Also need to modify the main script.js to handle food_item type messages
+    // But for now, we'll add a temporary listener
+    function setupFoodItemListener() {
+        if (window.foodChatApp && window.foodChatApp.messagesRef) {
+            // Listen for new messages
+            window.foodChatApp.messagesRef.limitToLast(1).on('child_added', (snapshot) => {
+                const message = snapshot.val();
+                if (message.type === 'food_item' && message.sender === 'seller') {
+                    // Display as clickable food item in seller's chat (for preview)
+                    displayFoodItemInSellerChat(message);
+                }
+            });
+        }
+    }
+    
+    function displayFoodItemInSellerChat(message) {
+        const sellerContainer = document.getElementById('sellerMessages');
+        if (!sellerContainer) return;
+        
+        const foodItemDiv = document.createElement('div');
+        foodItemDiv.className = 'message sent';
+        foodItemDiv.innerHTML = `
+            <div class="message-bubble">
+                <div class="food-item-preview">
+                    <div class="food-item-content">
+                        <span class="food-icon">${message.icon}</span>
+                        <div class="food-details">
+                            <strong>${message.name}</strong>
+                            <span class="food-price">Rp ${parseInt(message.price).toLocaleString('id-ID')}</span>
+                        </div>
+                    </div>
+                    <p class="food-hint"><i class="fas fa-check-circle"></i> Sent to buyer as recommendation</p>
+                </div>
+            </div>
+        `;
+        
+        sellerContainer.appendChild(foodItemDiv);
+        sellerContainer.scrollTop = sellerContainer.scrollHeight;
+    }
+    
+    // Initialize the listener
+    setTimeout(setupFoodItemListener, 2000);
+    </script>
+    
+    <style>
+    /* Override styles for seller interface */
+    .menu-item.clickable:hover {
+        background: var(--primary-light) !important;
+        color: var(--primary) !important;
+        border-color: var(--primary) !important;
+    }
+    
+    .menu-item.clickable:active {
+        background: var(--gray-light) !important;
+        transform: translateX(3px) !important;
+    }
+    
+    /* Food item preview styling in seller chat */
+    .food-item-preview {
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(0, 176, 155, 0.05));
+        border-radius: var(--radius);
+        padding: 15px;
+        margin: 10px 0;
+        border: 1px solid var(--gray-light);
+    }
+    
+    .food-item-content {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .food-icon {
+        font-size: 2rem;
+        min-width: 40px;
+        text-align: center;
+    }
+    
+    .food-details {
+        flex: 1;
+    }
+    
+    .food-details strong {
+        display: block;
+        font-size: 1.1rem;
+        margin-bottom: 5px;
+        color: var(--dark);
+    }
+    
+    .food-price {
+        color: var(--primary);
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
+    
+    .food-hint {
+        margin-top: 10px;
+        font-size: 0.85rem;
+        color: var(--gray);
+        text-align: center;
+        font-style: italic;
+    }
+    
+    .food-hint i {
+        color: var(--success);
+        margin-right: 5px;
+    }
+    
+    /* Override the original green color */
+    :root {
+        --primary-light: rgba(102, 126, 234, 0.1);
+    }
+    
+    /* Remove green hover/active states */
+    .menu-item.clickable:hover .item-name,
+    .menu-item.clickable:hover .item-price {
+        color: var(--primary) !important;
+    }
+    </style>
+</body>
+</html>
